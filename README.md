@@ -16,6 +16,79 @@ Project VELOCITY este un proiect independent de cercetare și dezvoltare, dedica
 - Stabilitate și compatibilitate pe configurații NVIDIA RTX.
 
 **Stadiul proiectului:** Dezvoltare activă.
+## Development Updates
+
+Jurnalul oficial de dezvoltare Project VELOCITY. Actualizările documentează rezultatele măsurate, îmbunătățirile validate și obiectivele tehnice în curs.
+
+---
+
+### UPDATE #003 — 28.11.2026 | 20:17 EET
+
+**Native Performance Improvements**
+
+Am obținut o nouă creștere a performanței fără Frame Generation, prin eliminarea overhead-ului asociat pregătirii NVIDIA Streamline pentru generarea cadrelor.
+
+| Metrică | Anterior | Actual |
+|---|---:|---:|
+| FPS fără FG | 41,8–43,6 | **46,5–48,3** |
+| Pregătire comenzi GPU | 25,6 ms | **21,8 ms** |
+| Câștig mediu de performanță | — | **~11%** |
+
+**Rezultate:**
+
+- Pragul de 45 FPS fără Frame Generation a fost depășit în scena de test.
+- DLSS Super Resolution rămâne funcțional.
+- Reducerea overhead-ului de prezentare.
+- Configurația funcțională anterioară a fost păstrată.
+- Nicio modificare asupra executabilului proprietar.
+
+**Limitări:** rezultatele provin dintr-o scenă statică. Stabilitatea pe termen lung, integritatea grafică și performanța în scene dinamice necesită validare suplimentară.
+
+**Următorul obiectiv:** 50–60 FPS fără Frame Generation și reducerea sacadărilor reziduale.
+
+---
+
+### UPDATE #002 — 28.11.2026 | 15:05 EET
+
+**Extended Gameplay & Stability Testing**
+
+A fost finalizată o sesiune de gameplay de aproximativ 24 de minute, utilizând DLSS Performance și Frame Generation 2×.
+
+- **34 FPS** medie fără interpolare.
+- **~68 FPS** afișați, valoare estimată.
+- Zero crash-uri.
+- Zero pierderi ale dispozitivului grafic.
+- P99 frametime: 64 ms.
+- Cel mai lung blocaj: 550 ms.
+
+Au fost identificate 29 de cadre cu durata peste 300 ms. Investigațiile ulterioare indică o asociere cu pregătirea pipeline-urilor grafice pentru conținut întâlnit prima dată.
+
+Eliminarea acestor sacadări rămâne o prioritate.
+
+---
+
+### UPDATE #001 — 28.11.2026 | 14:23 EET
+
+**60 FPS Milestone**
+
+Project VELOCITY a depășit pragul de 60 FPS raportați cu DLSS Frame Generation 2× pe platforma NVIDIA de test.
+
+| Metrică | Rezultat |
+|---|---:|
+| FPS fără Frame Generation | 40,3 |
+| FPS redate cu FG activ | 32,2 |
+| FPS afișate raportate | **63,7** |
+| P99 frametime | 36,6 ms |
+| Cadre peste 100 ms | 0 |
+| VRAM utilizată | 8,3–8,8 GB |
+
+Testul a fost realizat într-o fereastră de măsurare de 110 secunde.
+
+A fost identificat și eliminat conflictul de performanță dintre NVIDIA Smooth Motion și DLSS Frame Generation.
+
+---
+
+*Toate rezultatele sunt experimentale și reflectă configurația hardware, scenele și condițiile specifice de testare. Performanța poate varia.*
 
 Acest repository reprezintă pagina publică de prezentare a proiectului, unde vor fi publicate periodic rezultate, benchmarkuri, demonstrații video și informații despre progresul tehnic.
 
