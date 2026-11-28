@@ -97,5 +97,3 @@ Evaluarea pe platforma noastră de test nu a fost încă făcută. Cu placa la 9
 ## Notă legală
 
 Rularea cere o copie proprie, obținută legal, a titlului. DLSS și Frame Generation aparțin NVIDIA.
-
-
